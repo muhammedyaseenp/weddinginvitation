@@ -1,374 +1,567 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jumna & Yaseen — Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikkah Invitation – Yaseen & Jumna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
-      background: #faf9f7;
-      color: #2c2b28;
-      min-height: 100vh;
-      padding: 3rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+  :root {
+    --blush: #f5ede8;
+    --blush-mid: #e8d5cc;
+    --rose: #c4907a;
+    --rose-dark: #9e6a54;
+    --sage: #b8c9b0;
+    --sage-dark: #7a9e70;
+    --cream: #faf7f4;
+    --text: #3a2e28;
+    --text-light: #7a6a60;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+  }
 
-    .inv-card {
-      background: #ffffff;
-      border: 0.5px solid #e0ddd6;
-      border-radius: 2px;
-      max-width: 520px;
-      width: 100%;
-      padding: 3.5rem 3rem;
-      position: relative;
-      overflow: hidden;
-    }
+  html { scroll-behavior: smooth; }
 
-    .corner-tl, .corner-tr, .corner-bl, .corner-br {
-      position: absolute;
-      width: 36px;
-      height: 36px;
-      border-color: #c9c3b8;
-      border-style: solid;
-      opacity: 0.6;
-    }
-    .corner-tl { top: 18px; left: 18px; border-width: 1px 0 0 1px; }
-    .corner-tr { top: 18px; right: 18px; border-width: 1px 1px 0 0; }
-    .corner-bl { bottom: 18px; left: 18px; border-width: 0 0 1px 1px; }
-    .corner-br { bottom: 18px; right: 18px; border-width: 0 1px 1px 0; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-    .inv-header { text-align: center; margin-bottom: 2.5rem; }
+  /* Ornamental border frame */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 12px;
+    border: 1px solid var(--gold-light);
+    pointer-events: none;
+    z-index: 100;
+  }
 
-    .inv-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      color: #9e9890;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+    text-align: center;
+    background: linear-gradient(170deg, var(--blush) 0%, var(--cream) 60%);
+    overflow: hidden;
+  }
 
-    .inv-names {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: 42px;
-      line-height: 1.15;
-      color: #1e1d1a;
-      letter-spacing: 0.01em;
-    }
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .hero::before {
+    width: 420px; height: 420px;
+    background: var(--rose);
+    top: -120px; right: -80px;
+  }
+  .hero::after {
+    width: 300px; height: 300px;
+    background: var(--sage);
+    bottom: -80px; left: -60px;
+  }
 
-    .inv-names em {
-      font-style: italic;
-      color: #6b7c5e;
-    }
+  .bismillah {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 2vw, 15px);
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
 
-    .inv-ampersand {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 28px;
-      color: #b5a98a;
-      display: block;
-      margin: 0.3rem 0;
-    }
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .ornament-line {
+    height: 1px;
+    width: 60px;
+    background: var(--gold-light);
+  }
+  .ornament-diamond {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
 
-    .inv-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 2rem 0;
-    }
-    .inv-divider-line { flex: 1; height: 0.5px; background: #ddd9d0; }
-    .inv-divider-dot { width: 4px; height: 4px; border-radius: 50%; background: #b5a98a; }
+  .invite-label {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
 
-    .inv-tagline {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 17px;
-      color: #7a7468;
-      text-align: center;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-    }
+  .names {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .name-groom {
+    font-size: clamp(44px, 9vw, 76px);
+    color: var(--text);
+    display: block;
+  }
+  .name-amp {
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+    margin: 4px 0;
+  }
+  .name-bride {
+    font-size: clamp(44px, 9vw, 76px);
+    color: var(--text);
+    display: block;
+  }
 
-    .inv-details { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+  .hero-date {
+    margin-top: 36px;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: var(--text-light);
+    text-transform: uppercase;
+  }
 
-    .inv-detail-row { display: flex; align-items: flex-start; gap: 1rem; }
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.5;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  .scroll-hint span { font-size: 10px; letter-spacing: 0.2em; color: var(--text-light); text-transform: uppercase; }
+  .scroll-arrow { width: 1px; height: 28px; background: var(--text-light); }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
 
-    .inv-detail-icon {
-      width: 32px;
-      height: 32px;
-      border: 0.5px solid #ddd9d0;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .inv-detail-icon i { font-size: 14px; color: #9e9890; }
+  /* ── Sections ── */
+  section {
+    padding: 80px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
 
-    .inv-detail-label {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9e9890;
-      margin-bottom: 3px;
-    }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: block;
+  }
 
-    .inv-detail-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      color: #1e1d1a;
-      line-height: 1.3;
-    }
+  /* Welcome */
+  .welcome-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.65;
+    border-left: 2px solid var(--gold-light);
+    padding-left: 24px;
+    margin-top: 10px;
+  }
 
-    .inv-detail-sub { font-size: 13px; color: #7a7468; margin-top: 2px; }
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--blush-mid); }
+  .divider-motif { color: var(--gold); font-size: 18px; }
 
-    .inv-dress-code {
-      background: #f5f3ef;
-      border: 0.5px solid #e0ddd6;
-      border-radius: 2px;
-      padding: 1rem 1.25rem;
-      text-align: center;
-      margin-bottom: 2rem;
-    }
+  /* Details cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--blush-mid);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(196,144,122,0.12);
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--blush);
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-icon svg { width: 18px; height: 18px; stroke: var(--rose-dark); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 11px; letter-spacing: 0.2em; color: var(--text-light); text-transform: uppercase; margin-bottom: 8px; font-weight: 400; }
+  .card p { font-size: 16px; color: var(--text); font-weight: 400; line-height: 1.5; }
+  .card .sub { font-size: 13px; color: var(--text-light); margin-top: 4px; }
 
-    .inv-dress-label {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9e9890;
-      margin-bottom: 6px;
-    }
+  /* Countdown */
+  .countdown-wrap {
+    background: var(--blush);
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 40px);
+    margin-top: 20px;
+  }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; }
+  .cd-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 8vw, 64px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    min-width: 70px;
+    text-align: center;
+  }
+  .cd-label { font-size: 10px; letter-spacing: 0.22em; color: var(--text-light); text-transform: uppercase; margin-top: 6px; }
+  .cd-sep { font-family: 'Cormorant Garamond', serif; font-size: 40px; color: var(--gold); align-self: flex-start; margin-top: 6px; }
 
-    .inv-dress-swatches {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+  /* Program */
+  .program-list { list-style: none; margin-top: 24px; }
+  .program-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--blush-mid);
+  }
+  .program-list li:last-child { border-bottom: none; }
+  .prog-time { font-size: 12px; letter-spacing: 0.15em; color: var(--gold); min-width: 70px; font-weight: 500; }
+  .prog-event { font-size: 15px; color: var(--text); }
 
-    .swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 0.5px solid rgba(0,0,0,0.08);
-    }
+  /* Dress Code */
+  .palette-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .swatch span { font-size: 10px; color: var(--text-light); letter-spacing: 0.05em; text-align: center; }
 
-    .inv-dress-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 15px;
-      color: #5a5650;
-    }
+  /* Venue */
+  .venue-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px 22px;
+    border-radius: 40px;
+    border: 1px solid var(--rose);
+    background: transparent;
+    color: var(--rose-dark);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+  }
+  .venue-map-btn:hover { background: var(--rose); color: #fff; }
+  .venue-map-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    .inv-rsvp {
-      border-top: 0.5px solid #e0ddd6;
-      padding-top: 1.75rem;
-      text-align: center;
-    }
+  /* RSVP */
+  .rsvp-box {
+    background: var(--text);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    color: var(--cream);
+    margin-top: 24px;
+  }
+  .rsvp-box h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 6vw, 44px);
+    font-weight: 300;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .rsvp-box p { font-size: 14px; color: rgba(250,247,244,0.65); margin-bottom: 28px; letter-spacing: 0.05em; }
+  .rsvp-links { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .rsvp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .rsvp-link:hover { opacity: 0.82; }
+  .rsvp-link-phone { background: var(--rose); color: #fff; }
+  .rsvp-link-email { border: 1px solid rgba(250,247,244,0.3); color: var(--cream); }
+  .rsvp-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    .inv-rsvp-label {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9e9890;
-      margin-bottom: 1rem;
-    }
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.12em;
+  }
+  footer .footer-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--text);
+    display: block;
+    margin-bottom: 8px;
+  }
 
-    .inv-rsvp-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .inv-rsvp-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: #4a4840;
-      text-decoration: none;
-    }
-    .inv-rsvp-item:hover { color: #6b7c5e; }
-    .inv-rsvp-item i { font-size: 15px; color: #9e9890; }
-
-    .countdown-bar {
-      max-width: 520px;
-      width: 100%;
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-
-    .cd-unit { text-align: center; }
-
-    .cd-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 300;
-      color: #1e1d1a;
-      line-height: 1;
-    }
-
-    .cd-lbl {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #9e9890;
-      margin-top: 4px;
-    }
-
-    .cd-sep {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      color: #ddd9d0;
-      line-height: 1;
-      margin-top: 2px;
-    }
-
-    .inv-footer {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 13px;
-      color: #b5a98a;
-    }
-
-    @media (max-width: 480px) {
-      .inv-card { padding: 2.5rem 1.75rem; }
-      .inv-names { font-size: 34px; }
-      .inv-rsvp-links { flex-direction: column; align-items: center; gap: 0.75rem; }
-      .countdown-bar { gap: 1rem; }
-      .cd-num { font-size: 26px; }
-    }
-  </style>
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
 </head>
 <body>
 
-  <div class="inv-card">
-    <div class="corner-tl"></div>
-    <div class="corner-tr"></div>
-    <div class="corner-bl"></div>
-    <div class="corner-br"></div>
+<!-- Hero -->
+<div class="hero">
+  <p class="bismillah">﷽ &nbsp; In the name of Allah</p>
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+  <p class="invite-label">Together with their families</p>
+  <div class="names">
+    <span class="name-groom">Muhammed Yaseen</span>
+    <span class="name-amp">&amp;</span>
+    <span class="name-bride">Jumna Rasheed</span>
+  </div>
+  <div class="ornament" style="margin-top:28px; margin-bottom:0;">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+  <p class="hero-date">27 September 2026 &nbsp;·&nbsp; Chemmad, Kerala</p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
 
-    <div class="inv-header">
-      <p class="inv-label">The wedding of</p>
-      <div class="inv-names">
-        <em>Jumna Rasheed</em>
-        <span class="inv-ampersand">&amp;</span>
-        <em>Muhammed Yaseen</em>
+<!-- Welcome Message -->
+<section class="fade-in">
+  <span class="section-label">A heartfelt welcome</span>
+  <p class="welcome-text">
+    "Two souls, one prayer — we humbly invite you to witness and bless the union that begins a new chapter of love, faith, and togetherness. Your presence will make our joy complete."
+  </p>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
+
+<!-- Details -->
+<section class="fade-in">
+  <span class="section-label">Event details</span>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </div>
+      <h3>Date</h3>
+      <p>27 September 2026</p>
+      <p class="sub">Sunday</p>
     </div>
-
-    <div class="inv-divider">
-      <div class="inv-divider-line"></div>
-      <div class="inv-divider-dot"></div>
-      <div class="inv-divider-line"></div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      </div>
+      <h3>Nikkah Time</h3>
+      <p>10:00 AM</p>
+      <p class="sub">Followed by reception</p>
     </div>
-
-    <p class="inv-tagline">
-      Two souls, one promise —<br>
-      we joyfully invite you to witness<br>the beginning of our forever.
-    </p>
-
-    <div class="inv-details">
-      <div class="inv-detail-row">
-        <div class="inv-detail-icon"><i class="ti ti-calendar" aria-hidden="true"></i></div>
-        <div>
-          <p class="inv-detail-label">Date</p>
-          <p class="inv-detail-value">Sunday, 27 September 2026</p>
-        </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
-
-      <div class="inv-detail-row">
-        <div class="inv-detail-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
-        <div>
-          <p class="inv-detail-label">Nikkah</p>
-          <p class="inv-detail-value">10:00 AM</p>
-          <p class="inv-detail-sub">Reception to follow immediately</p>
-        </div>
-      </div>
-
-      <div class="inv-detail-row">
-        <div class="inv-detail-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
-        <div>
-          <p class="inv-detail-label">Venue</p>
-          <p class="inv-detail-value">Taj Convention Centre</p>
-          <p class="inv-detail-sub">Chemmad, Kerala</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="inv-dress-code">
-      <p class="inv-dress-label">Dress code</p>
-      <div class="inv-dress-swatches">
-        <div class="swatch" style="background:#e8d5c4;"></div>
-        <div class="swatch" style="background:#c8d8c0;"></div>
-        <div class="swatch" style="background:#c5c8e0;"></div>
-        <div class="swatch" style="background:#e0c8d4;"></div>
-        <div class="swatch" style="background:#d4d0b8;"></div>
-      </div>
-      <p class="inv-dress-value">Pastel colours requested</p>
-    </div>
-
-    <div class="inv-rsvp">
-      <p class="inv-rsvp-label">Kindly RSVP</p>
-      <div class="inv-rsvp-links">
-        <a class="inv-rsvp-item" href="tel:+918281368403">
-          <i class="ti ti-phone" aria-hidden="true"></i>
-          +91 82813 68403
-        </a>
-        <a class="inv-rsvp-item" href="mailto:muhammedyaseenp8@gmail.com">
-          <i class="ti ti-mail" aria-hidden="true"></i>
-          muhammedyaseenp8@gmail.com
-        </a>
-      </div>
+      <h3>Venue</h3>
+      <p>Taj Convention Centre</p>
+      <p class="sub">Chemmad, Kerala</p>
     </div>
   </div>
+</section>
 
-  <div class="countdown-bar">
-    <div class="cd-unit"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Days</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-unit"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Hours</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-unit"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Minutes</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-unit"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Seconds</div></div>
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
+
+<!-- Countdown -->
+<section class="fade-in">
+  <span class="section-label">Counting down to the big day</span>
+  <div class="countdown-wrap">
+    <div class="countdown-grid">
+      <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Hours</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seconds</span></div>
+    </div>
   </div>
+</section>
 
-  <p class="inv-footer">27 · 09 · 2026</p>
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
 
-  <script>
-    function tick() {
-      const target = new Date('2026-09-27T10:00:00');
-      const now = new Date();
-      const diff = target - now;
-      if (diff <= 0) {
-        ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '0');
-        return;
-      }
-      document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
-      document.getElementById('cd-h').textContent = Math.floor((diff % 86400000) / 3600000);
-      document.getElementById('cd-m').textContent = Math.floor((diff % 3600000) / 60000);
-      document.getElementById('cd-s').textContent = Math.floor((diff % 60000) / 1000);
+<!-- Program -->
+<section class="fade-in">
+  <span class="section-label">Order of the day</span>
+  <ul class="program-list">
+    <li><span class="prog-time">10:00 AM</span><span class="prog-event">Nikkah Ceremony</span></li>
+    <li><span class="prog-time">After Nikkah</span><span class="prog-event">Reception & Celebration</span></li>
+    <li><span class="prog-time">All Day</span><span class="prog-event">Food, Blessings & Togetherness</span></li>
+  </ul>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
+
+<!-- Dress Code -->
+<section class="fade-in">
+  <span class="section-label">Dress code</span>
+  <p style="font-size:15px; color:var(--text-light); line-height:1.7; margin-top:8px;">We kindly invite you to dress in <strong style="color:var(--text); font-weight:500;">pastel shades</strong> — soft, gentle colours that mirror the warmth and grace of the occasion.</p>
+  <div class="palette-row">
+    <div class="swatch"><div class="swatch-circle" style="background:#f4c2c2;"></div><span>Blush</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#b5d5c5;"></div><span>Sage</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#c9d6ea;"></div><span>Sky</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#f9e4b7;"></div><span>Butter</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#d4b8e0;"></div><span>Lavender</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#fadadd;"></div><span>Petal</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#b7d7d4;"></div><span>Mint</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#f7d9c4;"></div><span>Peach</span></div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
+
+<!-- Venue -->
+<section class="fade-in">
+  <span class="section-label">Venue</span>
+  <p style="font-size:22px; font-family:'Cormorant Garamond',serif; color:var(--text); margin-top:8px;">Taj Convention Centre</p>
+  <p style="font-size:14px; color:var(--text-light); margin-top:6px; line-height:1.6;">Chemmad, Malappuram District, Kerala</p>
+  <a class="venue-map-btn" href="https://maps.app.goo.gl/4mJTc1dnJ5ospWof9" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Open in Google Maps
+  </a>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-motif">✦</div><div class="divider-line"></div></div>
+
+<!-- RSVP -->
+<section class="fade-in" style="padding-bottom: 0;">
+  <div class="rsvp-box">
+    <h2>Kindly RSVP</h2>
+    <p>We'd love to know you're coming. Reach out via call or message.</p>
+    <div class="rsvp-links">
+      <a class="rsvp-link rsvp-link-phone" href="tel:8281368403">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 82813 68403
+      </a>
+      <a class="rsvp-link rsvp-link-email" href="mailto:muhammedyaseenp8@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        muhammedyaseenp8@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-names">Yaseen &amp; Jumna</span>
+  27 September 2026 &nbsp;·&nbsp; Taj Convention Centre, Chemmad
+  <br><br>
+  <span style="color:var(--gold); font-size:14px;">❝ And He placed between you affection and mercy. ❞</span>
+  <br><small style="color:var(--text-light); opacity:0.6; margin-top:8px; display:block;">Quran 30:21</small>
+</footer>
+
+<script>
+  // Countdown
+  const wedding = new Date('2026-09-27T10:00:00+05:30');
+  function tick() {
+    const now = new Date();
+    const diff = wedding - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
     }
-    tick();
-    setInterval(tick, 1000);
-  </script>
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
 
+  // Fade-in on scroll
+  const els = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+</script>
 </body>
 </html>
